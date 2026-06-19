@@ -1,0 +1,241 @@
+/*
+  Shared styles for Workshop site.
+  Note: index.html currently contains most CSS in an inline <style>.
+  This file holds additional CSS (e.g., Gallery) that can be loaded separately.
+*/
+
+/* Gallery styles */
+:root {
+  --orange: #f37021;
+  --orange-hover: #e0651a;
+  --navy: #0a192f;
+  --white: #ffffff;
+  --text-body: #555555;
+  --radius: 12px;
+}
+
+/* If index.html doesn't include this file, these styles won't apply.
+   We'll still write them for completeness. */
+
+#gallery {
+  padding: 70px 0 90px;
+  background: radial-gradient(circle at top left, rgba(243,112,33,0.14), transparent 16%),
+              radial-gradient(circle at 85% 15%, rgba(37,99,235,0.12), transparent 18%),
+              #0a192f;
+}
+
+#gallery .gallery-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+#gallery .gallery-main {
+  position: relative;
+  margin: 0 auto 28px;
+  max-width: 980px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(15, 25, 45, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(10px);
+}
+
+#gallery .gallery-stage {
+  position: relative;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  min-height: 450px;
+  display: grid;
+  place-items: center;
+}
+
+#gallery .gallery-image {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.24);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+#gallery .gallery-image:hover {
+  transform: scale(1.01);
+}
+
+@keyframes galleryZoomIn {
+  from { opacity: 0; transform: scale(0.98) translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+#gallery .gallery-glow {
+  position: absolute;
+  inset: -50px;
+  background: radial-gradient(circle at 20% 20%, rgba(243, 112, 33, 0.35), transparent 55%),
+              radial-gradient(circle at 70% 60%, rgba(37, 99, 235, 0.2), transparent 55%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  filter: blur(18px);
+}
+
+#gallery .gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 25, 45, 0.88);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#gallery .gallery-nav:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: rgba(243, 112, 33, 0.95);
+  border-color: rgba(243, 112, 33, 0.55);
+  box-shadow: 0 16px 30px rgba(243, 112, 33, 0.18);
+}
+
+#gallery .gallery-prev { left: 18px; }
+#gallery .gallery-next { right: 18px; }
+
+#gallery .gallery-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0 0;
+}
+
+#gallery .gallery-thumbs {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  overflow-x: auto;
+  padding: 6px 4px 6px 0;
+  scrollbar-width: thin;
+}
+
+#gallery .gallery-thumbs::-webkit-scrollbar { height: 10px; }
+#gallery .gallery-thumbs::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.18);
+  border-radius: 999px;
+}
+
+#gallery .thumb {
+  width: 84px;
+  min-width: 84px;
+  height: 64px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+#gallery .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#gallery .thumb:hover {
+  transform: translateY(-3px);
+  border-color: rgba(243, 112, 33, 0.65);
+  box-shadow: 0 16px 38px rgba(243, 112, 33, 0.22);
+}
+
+#gallery .thumb.active {
+  border-color: rgba(243, 112, 33, 0.95);
+  transform: scale(1.02);
+  box-shadow: 0 20px 42px rgba(243, 112, 33, 0.28);
+}
+
+#gallery .thumb.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(243,112,33,0.18), transparent 60%);
+  pointer-events: none;
+}
+
+#gallery .gallery-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 4px;
+}
+
+#gallery .gallery-control-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#gallery .gallery-control-btn:hover {
+  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(243, 112, 33, 0.6);
+  box-shadow: 0 10px 24px rgba(243, 112, 33, 0.2);
+}
+
+#gallery .gallery-control-btn i {
+  font-size: 0.95rem;
+}
+
+#gallery .title h2 {
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  position: relative;
+  margin-bottom: 18px;
+}
+
+#gallery .title h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -12px;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(243,112,33,1), rgba(37,99,235,0.9));
+  border-radius: 999px;
+}
+
+@media (max-width: 860px) {
+  #gallery .gallery-main { max-width: 100%; }
+  #gallery .gallery-stage { min-height: 360px; }
+  #gallery .gallery-bottom { grid-template-columns: 1fr; align-items: stretch; }
+  #gallery .gallery-controls { justify-content: center; padding-right: 0; }
+  #gallery .gallery-thumbs { justify-content: flex-start; }
+}
+
+@media (max-width: 680px) {
+  #gallery .gallery-image { height: 320px; }
+  #gallery .thumb { width: 72px; height: 56px; }
+}
+
+@media (max-width: 480px) {
+  #gallery .gallery-image { height: 280px; }
+  #gallery .gallery-prev { left: 8px; }
+  #gallery .gallery-next { right: 8px; }
+}
+
